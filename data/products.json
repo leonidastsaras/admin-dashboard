@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Headphones",
+    "description": "Over-Ear Bluetooth headphones with noise cancelling.",
+    "image": "https://picsum.photos/seed/headphones/200",
+    "price": 119.5
+  },
+  {
+    "id": 2,
+    "name": "Mechanical Keyboard",
+    "description": "Compact 75% layout with hot-swappable switches.",
+    "image": "https://picsum.photos/seed/keyboard/200",
+    "price": 89
+  },
+  {
+    "id": 3,
+    "name": "Ceramic Mug",
+    "description": "Handmade 350ml mug, dishwasher safe.",
+    "image": "https://picsum.photos/seed/mug/200",
+    "price": 14.5
+  },
+  {
+    "id": 4,
+    "name": "Μαξιλάρι με πούπουλα",
+    "description": "Πολύ ελαφρύ και άνετο μαξιλάρι με φτερά χήνας",
+    "image": "https://picsum.photos/200",
+    "price": 25.9
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "product-admin",
+  "version": "1.0.0",
+  "description": "Admin dashboard to manage a JSON list of products (Express + vanilla JS)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}

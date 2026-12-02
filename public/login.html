@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log in · Product Admin</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-page">
+<main class="card login-card">
+  <h1>Product Admin</h1>
+  <p>Sign in to manage your product catalog.</p>
+  <form id="loginForm">
+    <div>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+    </div>
+    <div>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
+    <button class="btn primary" type="submit">Log in</button>
+  </form>
+</main>
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button");
+  const error = document.getElementById("loginError");
+  button.disabled = true;
+  error.textContent = "";
+  try {
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: form.elements.username.value,
+        password: form.elements.password.value
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Login failed");
+    location.replace("/");
+  } catch (err) {
+    error.textContent = err.message || "Unable to log in";
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

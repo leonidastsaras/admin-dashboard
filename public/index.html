@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Product Admin</h1>
+  <button class="btn" id="importBtn">Import JSON</button>
+  <button class="btn" id="logoutBtn">Log out</button>
+</header>
+<main>
+  <section class="stats">
+    <div class="card stat"><small>Products</small><div id="sCount">–</div></div>
+    <div class="card stat"><small>Average price</small><div id="sAvg">–</div></div>
+    <div class="card stat"><small>Catalog value</small><div id="sTotal">–</div></div>
+  </section>
+  <section class="card">
+    <div class="tabs">
+      <button class="tab active" data-tab="products">Products</button>
+      <button class="tab" data-tab="json">JSON</button>
+    </div>
+    <div class="panel" id="pProducts">
+      <div class="bar">
+        <input id="search" type="search" placeholder="Search products…" aria-label="Search products">
+        <button class="btn primary" id="addBtn">+ Add product</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Image</th><th>Name</th><th>Description</th><th class="r">Price</th><th class="r">Actions</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel" id="pJson" hidden>
+      <div class="bar">
+        <button class="btn" id="copyBtn">Copy</button>
+        <button class="btn" id="dlBtn">Download .json</button>
+      </div>
+      <pre id="jsonOut"></pre>
+    </div>
+  </section>
+</main>
+
+<dialog id="formDlg">
+  <h2 id="formTitle"></h2>
+  <div class="body">
+    <div><label for="fName">Name</label><input id="fName"><div class="err" id="eName"></div></div>
+    <div><label for="fDesc">Description</label><textarea id="fDesc" rows="3"></textarea><div class="err" id="eDesc"></div></div>
+    <div><label for="fImg">Image link</label><input id="fImg" placeholder="https://…"></div>
+    <div><label for="fPrice">Price (€)</label><input id="fPrice" type="number" step="0.01" min="0"><div class="err" id="ePrice"></div></div>
+  </div>
+  <div class="actions"><button class="btn" data-close>Cancel</button><button class="btn primary" id="saveBtn">Save</button></div>
+</dialog>
+
+<dialog id="delDlg">
+  <h2>Delete product?</h2>
+  <div class="body" id="delMsg"></div>
+  <div class="actions"><button class="btn" data-close>Cancel</button><button class="btn danger" id="confirmDel">Delete</button></div>
+</dialog>
+
+<dialog id="impDlg" class="wide">
+  <h2>Import JSON (replaces all products)</h2>
+  <div class="body"><textarea id="impText" rows="12" placeholder='[{"id":1,"name":"…","description":"…","image":"…","price":9.9}]'></textarea></div>
+  <div class="actions"><button class="btn" data-close>Cancel</button><button class="btn primary" id="doImport">Import</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
